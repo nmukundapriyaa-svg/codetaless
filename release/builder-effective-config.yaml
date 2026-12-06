@@ -1,0 +1,25 @@
+directories:
+  output: release
+  buildResources: build
+appId: com.codetales.desktop
+productName: CodeTales
+files:
+  - filter:
+      - electron-main.cjs
+      - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CodeTales
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+artifactName: CodeTales-Setup-${version}.${ext}
+electronVersion: 33.4.11
